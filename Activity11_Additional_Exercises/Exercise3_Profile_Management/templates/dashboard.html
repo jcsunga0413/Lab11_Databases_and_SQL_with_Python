@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Lab 11</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0B1F3A, #D9ECFF);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            background-color: #FFFFFF;
+            width: 100%;
+            max-width: 650px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 35px rgba(0, 20, 50, 0.25);
+            text-align: center;
+        }
+
+        h1 {
+            color: #102A43;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #66809B;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .profile-picture {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #B8D9FF;
+            margin: 10px auto 25px;
+            display: block;
+        }
+
+        h2.name {
+            color: #173F70;
+            font-size: 27px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            color: #173F70;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #C5DDF5;
+            border-radius: 10px;
+            background-color: #F4F8FF;
+            color: #102A43;
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3578C9;
+            box-shadow: 0 0 5px rgba(53, 120, 201, 0.3);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #173F70;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #3578C9;
+            transform: translateY(-2px);
+        }
+
+        .message {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #D9ECFF;
+            color: #173F70;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #D9E7F5;
+            color: #66809B;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 29px;
+            }
+
+            .profile-picture {
+                width: 140px;
+                height: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Profile</h1>
+        <p class="subtitle">Manage your personal information</p>
+
+        {% if user.image_filename %}
+            <img
+                class="profile-picture"
+                src="{{ url_for('static', filename='uploads/' + user.image_filename) }}"
+                alt="Profile Picture">
+        {% else %}
+            <p>No profile picture uploaded yet.</p>
+        {% endif %}
+
+        <h2 class="name">{{ user.display_name or user.username }}</h2>
+
+        <form method="POST"
+              action="{{ url_for('update_profile') }}"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+                <label>Display Name</label>
+                <input
+                    type="text"
+                    name="display_name"
+                    value="{{ user.display_name or '' }}"
+                    placeholder="Enter your display name"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label>Upload Profile Picture</label>
+                <input
+                    type="file"
+                    name="profile_image"
+                    accept=".jpg,.jpeg,.png">
+            </div>
+
+            <button type="submit">Update Profile</button>
+
+        </form>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <footer>
+            Lab 11 | Profile Management System
+        </footer>
+
+    </div>
+
+</body>
+</html>
